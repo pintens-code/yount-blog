@@ -12,8 +12,8 @@ img{max-width:100%;height:auto;display:block}
 /* masthead */
 .mast{background:var(--navy);color:#fff}
 .banner{background:linear-gradient(90deg,rgba(10,24,48,.92) 0%,rgba(10,24,48,.55) 45%,rgba(10,24,48,0) 75%),var(--hdr,url(banner.svg?v=2)) right center/cover no-repeat,var(--navy)}
-.banner-in{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:96px}
-.brand{text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.banner-in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{text-decoration:none;display:flex;align-items:center;gap:12px}
 .kick{font:800 10.5px/1 var(--sans);letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
 .call{font:900 clamp(22px,3vw,32px)/1.05 var(--serif);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.45)}
 .call em{font-style:italic;color:var(--gold)}
@@ -115,3 +115,10 @@ img{max-width:100%;height:auto;display:block}
 .seasonbar{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 24px}
 .seasonbar a{text-decoration:none;font:700 12.5px/1 var(--sans);padding:8px 12px;border-radius:999px;background:#fff;color:var(--navy);box-shadow:0 0 0 1px var(--line)}
 .seasonbar a.on,.seasonbar a:hover{background:var(--navy);color:var(--gold)}
+
+.bname{display:flex;flex-direction:column;line-height:1.05}
+.bname b{font:800 12px/1.2 var(--sans);letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+.bname i{font:900 24px/1.1 var(--serif);font-style:normal;color:#fff}
+.league{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C9D2DA}
+.banner .mark{width:42px;height:42px;font-size:18px;background:var(--gold);color:var(--navy);border:0;box-shadow:inset 0 0 0 3px var(--navy),0 0 0 2px var(--gold)}
+@media(max-width:600px){.league{display:none}.bname i{font-size:20px}}
