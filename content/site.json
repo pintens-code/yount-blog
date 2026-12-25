@@ -1,0 +1,228 @@
+{
+ "name": "Get Up, Get Up, Get Outta Here Gone",
+ "kicker": "The Yount League on WhatIfSports",
+ "tagline": "Power rankings, prospects, All-Stars and the occasional Christmas miracle, from Sam Willie and Pomeroy James.",
+ "base": "/yount-blog",
+ "cname": "",
+ "categories": [
+  {
+   "id": "44d671cb-8082-431e-ba92-99349df673a7",
+   "label": "Record Book",
+   "slug": "record-book"
+  },
+  {
+   "id": "5138d975-6831-4fda-99ac-1803ca9f0d23",
+   "label": "Power Rankings",
+   "slug": "power-rankings"
+  },
+  {
+   "id": "c0faf04d-55b6-485d-be95-95422bd9b3a2",
+   "label": "Owner Power Rankings",
+   "slug": "owner-power-rankings"
+  },
+  {
+   "id": "606dca96-3cbb-4b51-bc2a-e550b6491d74",
+   "label": "Minor Leagues",
+   "slug": "minor-leagues"
+  },
+  {
+   "id": "d397e864-8ef1-4b24-a116-cd46bb68897e",
+   "label": "All-Stars",
+   "slug": "all-stars"
+  },
+  {
+   "id": "c6f73154-4aac-4017-9480-bde93daf234d",
+   "label": "Awards & Honors",
+   "slug": "awards-honors"
+  },
+  {
+   "id": "9e7f98dc-7d65-4fee-9398-8db57a7fb7e4",
+   "label": "Draft",
+   "slug": "draft"
+  },
+  {
+   "id": "03625a18-b8d0-4557-b82c-084b173f702a",
+   "label": "Prospects",
+   "slug": "prospects"
+  },
+  {
+   "id": "4d1a8309-c785-48cf-8ae6-759b5dff1664",
+   "label": "WAR Rankings",
+   "slug": "war-rankings"
+  },
+  {
+   "id": "84278e29-0762-4eb5-918e-19320964f615",
+   "label": "Win Totals & MWR",
+   "slug": "win-totals-mwr"
+  },
+  {
+   "id": "7bbd3885-b4d3-4e88-80e6-54d0bc8d2cee",
+   "label": "Features & History",
+   "slug": "features-history"
+  },
+  {
+   "id": "52ab275b-97fc-4b65-a9c1-048605160656",
+   "label": "Greenlight Casino",
+   "slug": "greenlight-casino"
+  }
+ ],
+ "tags": [
+  {
+   "id": "82ef3836-99f2-48fd-a972-806bc2dd3891",
+   "label": "Season 58",
+   "slug": "season-58"
+  },
+  {
+   "id": "19707dfa-6e4d-4469-8865-7d5f41088263",
+   "label": "Season 48",
+   "slug": "season-48"
+  },
+  {
+   "id": "19f101dd-b218-4084-89b0-44c72da00725",
+   "label": "Season 57",
+   "slug": "season-57"
+  },
+  {
+   "id": "1a5e074a-809a-4a66-96a6-5754c2ba815a",
+   "label": "Season 55",
+   "slug": "season-55"
+  },
+  {
+   "id": "48958244-57ab-4b53-9eac-36db4e85f596",
+   "label": "Season 53",
+   "slug": "season-53"
+  },
+  {
+   "id": "8432f043-e200-4850-9979-15d60f759151",
+   "label": "Season 56",
+   "slug": "season-56"
+  },
+  {
+   "id": "a93953c1-c4af-4e11-9832-9e5c7db59843",
+   "label": "Season 54",
+   "slug": "season-54"
+  },
+  {
+   "id": "d71b01a7-764d-4308-953d-75cc2e8c0867",
+   "label": "Season 64",
+   "slug": "season-64"
+  },
+  {
+   "id": "014f47ed-d6dc-4c7c-841f-6f1cc6782c1b",
+   "label": "Season 45",
+   "slug": "season-45"
+  },
+  {
+   "id": "0faa3f9c-131d-4419-8594-d36aa4926dec",
+   "label": "Season 50",
+   "slug": "season-50"
+  },
+  {
+   "id": "1fa01508-ef62-46fe-9bfa-c90e4e956fed",
+   "label": "Season 49",
+   "slug": "season-49"
+  },
+  {
+   "id": "57600710-6b78-4b16-a5db-abfc64832317",
+   "label": "Season 46",
+   "slug": "season-46"
+  },
+  {
+   "id": "7bed70fd-83bc-4449-8ec3-29d0e9868ac7",
+   "label": "Season 59",
+   "slug": "season-59"
+  },
+  {
+   "id": "a2fdf0c7-cbe3-4129-a084-b8839fbe8748",
+   "label": "Season 47",
+   "slug": "season-47"
+  },
+  {
+   "id": "af64ef37-b27c-44c1-bbd4-84187c915e0a",
+   "label": "Season 51",
+   "slug": "season-51"
+  },
+  {
+   "id": "fb033bc5-21a1-4d6f-8a53-d0ba795ae70d",
+   "label": "Season 52",
+   "slug": "season-52"
+  },
+  {
+   "id": "d1d90c73-b869-4c67-b937-cb162a4b3a25",
+   "label": "Season 60",
+   "slug": "season-60"
+  },
+  {
+   "id": "3b1c4e3c-654f-4ced-9a2d-046953937fd9",
+   "label": "Season 44",
+   "slug": "season-44"
+  },
+  {
+   "id": "7468698c-0a15-4b19-b0e9-e0098d62fce8",
+   "label": "Season 63",
+   "slug": "season-63"
+  },
+  {
+   "id": "f1890531-ee35-41f4-9f4c-08abcfa822e6",
+   "label": "Season 61",
+   "slug": "season-61"
+  },
+  {
+   "id": "1a083770-5f42-4111-a940-7fe72f628b29",
+   "label": "Season 62",
+   "slug": "season-62"
+  },
+  {
+   "id": "2db3d85c-79f1-4137-80e5-d58e797ff196",
+   "label": "Season 43",
+   "slug": "season-43"
+  },
+  {
+   "id": "540725ef-e62d-45e1-a993-e50fb97dc9c8",
+   "label": "Season 40",
+   "slug": "season-40"
+  }
+ ],
+ "nav": [
+  "home",
+  "5138d975-6831-4fda-99ac-1803ca9f0d23",
+  "d397e864-8ef1-4b24-a116-cd46bb68897e",
+  "03625a18-b8d0-4557-b82c-084b173f702a",
+  "606dca96-3cbb-4b51-bc2a-e550b6491d74",
+  "9e7f98dc-7d65-4fee-9398-8db57a7fb7e4",
+  "c6f73154-4aac-4017-9480-bde93daf234d",
+  "4d1a8309-c785-48cf-8ae6-759b5dff1664",
+  "84278e29-0762-4eb5-918e-19320964f615",
+  "44d671cb-8082-431e-ba92-99349df673a7",
+  "c0faf04d-55b6-485d-be95-95422bd9b3a2",
+  "7bbd3885-b4d3-4e88-80e6-54d0bc8d2cee",
+  "52ab275b-97fc-4b65-a9c1-048605160656"
+ ],
+ "authors": {
+  "675fc381-a039-4aeb-8f5f-0d9b51a3cb58": {
+   "name": "Sam \"No Spell Check\" Willie",
+   "short": "SW",
+   "role": "Columnist"
+  },
+  "6674b7e6-9e39-456e-8c6d-99783f53de6c": {
+   "name": "Pomeroy \"Just the Numbers\" James",
+   "short": "PJ",
+   "role": "Numbers"
+  },
+  "78b88c68-3371-44c0-a47a-456626b15b52": {
+   "name": "Macon \"I Bet Tennis\" Amarillo",
+   "short": "MA",
+   "role": "Odds"
+  },
+  "005399a0-6805-43dc-9cf0-1d31eb1956f3": {
+   "name": "Monty \"Questionable Sources\" McAndrew",
+   "short": "MM",
+   "role": "Rumors"
+  },
+  "2417839e-e9cc-4616-8f28-c26773b259c2": {
+   "name": "Craig Pintens",
+   "short": "CP",
+   "role": "Commissioner"
+  }
+ }
+}
