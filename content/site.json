@@ -191,38 +191,45 @@
   "606dca96-3cbb-4b51-bc2a-e550b6491d74",
   "9e7f98dc-7d65-4fee-9398-8db57a7fb7e4",
   "c6f73154-4aac-4017-9480-bde93daf234d",
-  "4d1a8309-c785-48cf-8ae6-759b5dff1664",
-  "84278e29-0762-4eb5-918e-19320964f615",
-  "44d671cb-8082-431e-ba92-99349df673a7",
-  "c0faf04d-55b6-485d-be95-95422bd9b3a2",
-  "7bbd3885-b4d3-4e88-80e6-54d0bc8d2cee",
-  "52ab275b-97fc-4b65-a9c1-048605160656"
+  "44d671cb-8082-431e-ba92-99349df673a7"
  ],
  "authors": {
   "675fc381-a039-4aeb-8f5f-0d9b51a3cb58": {
    "name": "Sam \"No Spell Check\" Willie",
    "short": "SW",
-   "role": "Columnist"
+   "role": "Columnist",
+   "photo": "https://static.wixstatic.com/media/241783_883f88a941dd4c65bef5ee1a4dd7061a~mv2.jpg"
   },
   "6674b7e6-9e39-456e-8c6d-99783f53de6c": {
    "name": "Pomeroy \"Just the Numbers\" James",
    "short": "PJ",
-   "role": "Numbers"
+   "role": "Numbers",
+   "photo": "https://static.wixstatic.com/media/241783_a806da46fba447c8bc69b9a956187e2c~mv2.jpg"
   },
   "78b88c68-3371-44c0-a47a-456626b15b52": {
    "name": "Macon \"I Bet Tennis\" Amarillo",
    "short": "MA",
-   "role": "Odds"
+   "role": "Odds",
+   "photo": "https://static.wixstatic.com/media/241783_92e74690f14c4b45a1ba8efe658eeb08~mv2.jpg"
   },
   "005399a0-6805-43dc-9cf0-1d31eb1956f3": {
    "name": "Monty \"Questionable Sources\" McAndrew",
    "short": "MM",
-   "role": "Rumors"
+   "role": "Rumors",
+   "photo": "https://static.wixstatic.com/media/241783_48bc63319b454a6db7f6e30972a1f152~mv2.jpg"
   },
   "2417839e-e9cc-4616-8f28-c26773b259c2": {
    "name": "Craig Pintens",
    "short": "CP",
    "role": "Commissioner"
   }
- }
+ },
+ "more": [
+  "4d1a8309-c785-48cf-8ae6-759b5dff1664",
+  "84278e29-0762-4eb5-918e-19320964f615",
+  "c0faf04d-55b6-485d-be95-95422bd9b3a2",
+  "7bbd3885-b4d3-4e88-80e6-54d0bc8d2cee",
+  "52ab275b-97fc-4b65-a9c1-048605160656"
+ ],
+ "current_season": "season-64"
 }

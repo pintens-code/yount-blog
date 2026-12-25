@@ -135,12 +135,33 @@ class Renderer:
 
 # ---------- page shell ----------
 
+def seasons_list():
+    tags = [t for t in SITE["tags"] if t["label"].startswith("Season")]
+    return sorted(tags, key=lambda t: -int(re.sub(r"\D", "", t["label"]) or 0))
+
+
 def nav_html(active=None):
-    links = ['<a href="%s"%s>%s</a>' % (
-        "/" if c == "home" else "/category/%s/" % CATS[c]["slug"],
-        ' class="on"' if c == active else "",
-        "Latest" if c == "home" else esc(CATS[c]["label"])) for c in NAV]
-    return "".join(links)
+    def link(cid):
+        if cid == "home":
+            return '<a href="/"%s>Latest</a>' % (' class="on"' if active == "home" else "")
+        c = CATS[cid]
+        return '<a href="/category/%s/"%s>%s</a>' % (c["slug"], ' class="on"' if cid == active else "", esc(c["label"]))
+    main = "".join(link(c) for c in NAV)
+    more = "".join(link(c) for c in SITE.get("more", []))
+    arch = "".join('<a href="/season/%s/">%s</a>' % (t["slug"], esc(t["label"])) for t in seasons_list()
+                   if t["slug"] in SEASONS_WITH_POSTS)
+    out = main
+    if more:
+        out += '<details class="dd"><summary>More</summary><div class="menu one">%s</div></details>' % more
+    out += '<details class="dd"><summary>Archive</summary><div class="menu">%s</div></details>' % arch
+    return out
+
+
+def avatar(a, big=False):
+    cls = "av lg" if big else "av"
+    if a.get("photo"):
+        return '<span class="%s ph" style="background-image:url(\'%s\')">%s</span>' % (cls, esc(a["photo"]), esc(a["short"]))
+    return '<span class="%s">%s</span>' % (cls, esc(a["short"]))
 
 
 def page(title, body, desc="", active=None, og_image=""):
@@ -178,11 +199,28 @@ def card(p, big=False):
         '<article class="card%s"><a href="/posts/%s/">'
         '<div class="thumb"%s></div>'
         '<div class="cbody">%s<h3>%s</h3><p>%s</p>'
-        '<div class="meta"><span class="av">%s</span>%s<span class="dot"></span>%s</div></div></a></article>'
+        '<div class="meta">%s%s<span class="dot"></span>%s</div></div></a></article>'
     ) % (" big" if big else "", esc(p["slug"]),
          ' style="background-image:url(\'%s\')"' % esc(cover) if cover else "",
          '<span class="chip">%s</span>' % esc(cat["label"]) if cat else "",
-         esc(p["title"]), esc(ex), esc(a["short"]), esc(a["name"]), esc(season_of(p)))
+         esc(p["title"]), esc(ex), avatar(a), esc(a["name"]), esc(season_of(p)))
+
+
+SEASONS_WITH_POSTS = set()
+
+
+def season_slug(p):
+    lab = season_of(p)
+    for t in SITE["tags"]:
+        if t["label"] == lab:
+            return t["slug"]
+    return ""
+
+
+def season_bar(current):
+    return '<nav class="seasonbar">%s</nav>' % "".join(
+        '<a href="/season/%s/"%s>%s</a>' % (t["slug"], ' class="on"' if t["slug"] == current else "", esc(t["label"]))
+        for t in seasons_list() if t["slug"] in SEASONS_WITH_POSTS)
 
 
 def build():
@@ -198,6 +236,9 @@ def build():
     for f in sorted((CONTENT / "posts").glob("*.json")):
         posts.append(json.loads(f.read_text()))
     posts.sort(key=lambda p: p.get("date") or "", reverse=True)
+    for p in posts:
+        if season_slug(p):
+            SEASONS_WITH_POSTS.add(season_slug(p))
 
     for p in posts:
         pdir = OUT / "posts" / p["slug"]
@@ -221,11 +262,11 @@ def build():
         art = (
             '<article class="post">'
             '<header class="phead">%s<h1>%s</h1>'
-            '<div class="byline"><span class="av lg">%s</span><div><b>%s</b><small>%s</small></div></div>'
+            '<div class="byline">%s<div><b>%s</b><small>%s</small></div></div>'
             '</header>%s<div class="prose">%s</div>'
             '<footer class="pfoot"><a href="/">&larr; More from %s</a></footer></article>'
         ) % ('<a class="chip" href="/category/%s/">%s</a>' % (esc(cat["slug"]), esc(cat["label"])) if cat else "",
-             esc(p["title"]), esc(a["short"]), esc(a["name"]),
+             esc(p["title"]), avatar(a, True), esc(a["name"]),
              " &middot; ".join(filter(None, [esc(a.get("role", "")), esc(season_of(p)),
                                              ("%d min read" % mins) if mins else ""])),
              hero, body_html, esc(SITE["name"]))
@@ -233,14 +274,28 @@ def build():
                                               p.get("excerpt", "")[:160], cat["id"] if cat else None,
                                               img_url(cover.get("id"))))
 
-    # home
-    if posts:
-        lead, rest = posts[0], posts[1:]
-        home = ('<section class="intro"><p class="kicker">%s</p><h1>%s</h1><p>%s</p></section>'
-                '<section class="lead">%s</section><section class="grid">%s</section>') % (
-            esc(SITE["kicker"]), esc(SITE["name"]), esc(SITE["tagline"]),
-            card(lead, big=True), "".join(card(p) for p in rest))
-        (OUT / "index.html").write_text(page(SITE["name"], home, SITE["tagline"], "home"))
+    # home: the current season only
+    cur = SITE["current_season"]
+    cur_posts = [p for p in posts if season_slug(p) == cur] or posts
+    lead, rest = cur_posts[0], cur_posts[1:]
+    cur_label = next(t["label"] for t in SITE["tags"] if t["slug"] == cur)
+    home = ('<section class="intro"><p class="kicker">%s</p><h1>%s</h1><p>%s</p></section>%s'
+            '<section class="lead">%s</section><section class="grid">%s</section>') % (
+        esc(SITE["kicker"]), esc(cur_label), esc(SITE["tagline"]), season_bar(cur),
+        card(lead, big=True), "".join(card(p) for p in rest))
+    (OUT / "index.html").write_text(page(SITE["name"], home, SITE["tagline"], "home"))
+
+    # season archive pages
+    for t in seasons_list():
+        if t["slug"] not in SEASONS_WITH_POSTS:
+            continue
+        ps = [p for p in posts if season_slug(p) == t["slug"]]
+        sdir = OUT / "season" / t["slug"]
+        sdir.mkdir(parents=True)
+        body = ('<section class="intro small"><p class="kicker">Archive</p><h1>%s</h1><p>%d posts</p></section>%s'
+                '<section class="grid">%s</section>') % (esc(t["label"]), len(ps), season_bar(t["slug"]),
+                                                         "".join(card(p) for p in ps))
+        (sdir / "index.html").write_text(page(t["label"] + " | " + SITE["name"], body, ""))
 
     # categories
     for cid, c in CATS.items():
