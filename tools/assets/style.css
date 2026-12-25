@@ -127,3 +127,6 @@ img{max-width:100%;height:auto;display:block}
 .mast[style] .banner-in{min-height:84px}
 
 .mast[style] .banner{background:linear-gradient(90deg,rgba(10,24,48,.85) 0%,rgba(10,24,48,0) 40%),var(--hdr) right max(0px,calc((100vw - 1180px)/2)) center/auto 100% no-repeat,#0F1E36}
+.banner .patch{height:62px;width:auto;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+@media(max-width:600px){.banner .patch{height:50px}}
+.mast[style] .bname{text-shadow:0 1px 3px rgba(0,0,0,.8)}

@@ -169,7 +169,7 @@ def page(title, body, desc="", active=None, og_image=""):
     shell = (ROOT / "tools" / "shell.html").read_text()
     import hashlib
     ver = hashlib.md5(b"".join((ROOT / "tools" / "assets" / f).read_bytes()
-                              for f in ("style.css", "site.js", "banner.svg") if (ROOT / "tools" / "assets" / f).exists()) + b"".join((ROOT / "tools" / "assets" / f).read_bytes() for f in ("header.jpg",) if (ROOT / "tools" / "assets" / f).exists())).hexdigest()[:8]
+                              for f in ("style.css", "site.js", "banner.svg") if (ROOT / "tools" / "assets" / f).exists()) + b"".join((ROOT / "tools" / "assets" / f).read_bytes() for f in ("header.jpg", "uecker-patch.png") if (ROOT / "tools" / "assets" / f).exists())).hexdigest()[:8]
     for name in ("header.jpg", "header.png", "header.webp"):
         if (ROOT / "tools" / "assets" / name).exists():
             shell = shell.replace('<header class="mast">',
