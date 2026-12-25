@@ -167,6 +167,10 @@ def avatar(a, big=False):
 def page(title, body, desc="", active=None, og_image=""):
     base = SITE.get("base", "")
     shell = (ROOT / "tools" / "shell.html").read_text()
+    import hashlib
+    ver = hashlib.md5(b"".join((ROOT / "tools" / "assets" / f).read_bytes()
+                              for f in ("style.css", "site.js", "banner.svg"))).hexdigest()[:8]
+    shell = shell.replace("/assets/style.css", "/assets/style.css?v=" + ver).replace("/assets/site.js", "/assets/site.js?v=" + ver)
     return (shell.replace("{{TITLE}}", esc(title))
                  .replace("{{DESC}}", esc(desc))
                  .replace("{{OGIMG}}", esc(og_image))

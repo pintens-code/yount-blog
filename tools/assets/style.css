@@ -11,7 +11,7 @@ img{max-width:100%;height:auto;display:block}
 
 /* masthead */
 .mast{background:var(--navy);color:#fff}
-.banner{background:linear-gradient(90deg,rgba(10,24,48,.92) 0%,rgba(10,24,48,.55) 45%,rgba(10,24,48,0) 75%),url(banner.svg) right bottom/cover no-repeat,var(--navy)}
+.banner{background:linear-gradient(90deg,rgba(10,24,48,.92) 0%,rgba(10,24,48,.55) 45%,rgba(10,24,48,0) 75%),url(banner.svg?v=2) right bottom/cover no-repeat,var(--navy)}
 .banner-in{max-width:1180px;margin:0 auto;padding:26px 22px 54px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:200px}
 .brand{text-decoration:none;display:flex;flex-direction:column;gap:6px}
 .kick{font:800 12px/1 var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
