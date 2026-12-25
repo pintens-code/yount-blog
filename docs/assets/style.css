@@ -132,3 +132,8 @@ img{max-width:100%;height:auto;display:block}
 .mast[style] .bname{text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .banner .patch{filter:drop-shadow(0 0 1px rgba(255,197,47,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .foot .patch-foot{height:60px;width:auto;flex:none;filter:drop-shadow(0 0 1px rgba(255,197,47,.55))}
+/* ballpark sign lettering, after the home run signs above Bernie's Chalet */
+.bname b,.bname i{font-family:"Archivo Black",var(--sans);font-weight:400;font-style:normal;text-transform:uppercase;color:var(--gold);-webkit-text-stroke:3px var(--navy);paint-order:stroke fill;text-shadow:2px 2px 0 #08142A}
+.bname b{font-size:13px;letter-spacing:1.5px;-webkit-text-stroke:2px var(--navy);margin-bottom:2px}
+.bname i{font-size:24px;letter-spacing:.5px;line-height:1}
+@media(max-width:600px){.bname b{font-size:11px}.bname i{font-size:17px}}
