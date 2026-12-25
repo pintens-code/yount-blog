@@ -183,7 +183,8 @@ def page(title, body, desc="", active=None, og_image=""):
                  .replace("{{BODY}}", body)
                  .replace("{{SITE}}", esc(SITE["name"]))
                  .replace('href="/', 'href="' + base + '/')
-                 .replace('src="/', 'src="' + base + '/'))
+                 .replace('src="/', 'src="' + base + '/')
+                 .replace("url(/assets", "url(" + base + "/assets"))
 
 
 def season_of(p):
