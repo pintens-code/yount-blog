@@ -265,6 +265,30 @@ def season_bar(current):
         for t in seasons_list() if t["slug"] in SEASONS_WITH_POSTS)
 
 
+MEDIA_MAP = json.loads((CONTENT / "media.json").read_text()) if (CONTENT / "media.json").exists() else {}
+WIX_IMG = re.compile(r"https?://static\.wixstatic\.com/media/(241783_[0-9a-f]{32}~mv2\.[a-z]+)(?:/[^\"'\s)<>]*)?")
+
+
+def localize_media():
+    """Point every Wix-hosted image at its copy in /assets/media."""
+    base = SITE.get("base", "")
+    missing = set()
+
+    def sub(m):
+        name = MEDIA_MAP.get(m.group(1))
+        if not name:
+            missing.add(m.group(1))
+            return m.group(0)
+        return base + "/assets/media/" + name
+    for f in OUT.rglob("*.html"):
+        t = f.read_text()
+        n = WIX_IMG.sub(sub, t)
+        if n != t:
+            f.write_text(n)
+    if missing:
+        print("not copied yet:", len(missing))
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -365,6 +389,7 @@ def build():
     (OUT / "404.html").write_text(page("Not found | " + SITE["name"],
                                        '<section class="intro small"><h1>Foul ball.</h1>'
                                        '<p>That page went into the seats. <a href="/">Back to the latest.</a></p></section>'))
+    localize_media()
     print("built", len(posts), "posts")
 
 
