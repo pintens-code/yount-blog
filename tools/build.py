@@ -5,6 +5,7 @@ Reads Wix Blog exports from content/posts/*.json and site metadata from
 content/site.json, and writes a static site to docs/ for GitHub Pages.
 Run from the repository root:  python3 tools/build.py
 """
+from datetime import datetime
 import html
 import json
 import os
@@ -40,6 +41,24 @@ def img_url(media_id, width=None):
 
 # ---------- rich content to HTML ----------
 
+WIX_POST = re.compile(r"https?://pintens\.wixsite\.com/wisyount/post/([A-Za-z0-9%_\-]+)/?")
+KNOWN_SLUGS = set()
+
+
+def local_post(url):
+    m = WIX_POST.fullmatch(url.strip())
+    if m and m.group(1) in KNOWN_SLUGS:
+        return "/posts/%s/" % m.group(1)
+    return None
+
+
+def rewrite_embed_links(code):
+    def sub(m):
+        if m.group(1) in KNOWN_SLUGS:
+            return SITE.get("base", "") + "/posts/%s/" % m.group(1)
+        return m.group(0)
+    return WIX_POST.sub(sub, code)
+
 def render_text(node):
     out = []
     for t in node.get("nodes", []):
@@ -60,7 +79,11 @@ def render_text(node):
                 link = d.get("linkData", {}).get("link", {})
                 url = link.get("url", "")
                 if url:
-                    s = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(url), s)
+                    local = local_post(url)
+                    if local:
+                        s = '<a href="%s">%s</a>' % (esc(local), s)
+                    else:
+                        s = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(url), s)
         out.append(s)
     return "".join(out)
 
@@ -109,6 +132,15 @@ class Renderer:
             return fig + "</figure>"
         if typ == "HTML":
             return self.embed(n)
+        if typ == "TABLE":
+            rows = []
+            for i, tr in enumerate(n.get("nodes", [])):
+                tag = "th" if i == 0 else "td"
+                cells = "".join("<%s>%s</%s>" % (tag, "".join(
+                    render_text(c) if c.get("type") == "PARAGRAPH" else self.node(c)
+                    for c in td.get("nodes", [])), tag) for td in tr.get("nodes", []))
+                rows.append("<tr>%s</tr>" % cells)
+            return '<div class="tbl"><table>%s</table></div>' % "".join(rows)
         if typ == "VIDEO":
             return ""
         # unknown node: render any text it carries
@@ -126,7 +158,7 @@ class Renderer:
         doc = ("<!DOCTYPE html><html><head><meta charset=\"utf-8\">"
                "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
                "<style>html,body{margin:0;padding:0;background:transparent}</style>"
-               "</head><body>" + code + "</body></html>")
+               "<base target=\"_top\"></head><body>" + rewrite_embed_links(code) + "</body></html>")
         (self.post_dir / name).write_text(doc)
         h = d.get("containerData", {}).get("height", {}).get("custom", "600")
         return ('<div class="embed"><iframe class="autoh" src="%s" title="Interactive table" '
@@ -244,8 +276,21 @@ def build():
 
     posts = []
     for f in sorted((CONTENT / "posts").glob("*.json")):
-        posts.append(json.loads(f.read_text()))
+        post = json.loads(f.read_text())
+        cv = post.get("cover") or {}
+        if "wixMedia" in cv:  # raw Wix media block: keep just the image
+            im = (cv.get("wixMedia") or {}).get("image") or {}
+            post["cover"] = {"id": im.get("id"), "width": im.get("width"), "height": im.get("height")} if im.get("id") else {}
+        posts.append(post)
     posts.sort(key=lambda p: p.get("date") or "", reverse=True)
+    KNOWN_SLUGS.update(p["slug"] for p in posts)
+    # posts with no season tag take the season of the nearest tagged post in time
+    tagged = [p for p in posts if season_of(p)]
+    for p in posts:
+        if not season_of(p) and tagged and p.get("date"):
+            near = min(tagged, key=lambda q: abs(datetime.fromisoformat(q["date"].replace("Z", "+00:00")) -
+                                                  datetime.fromisoformat(p["date"].replace("Z", "+00:00"))))
+            p["tags"] = list(p.get("tags") or []) + [t for t in near["tags"] if t in TAGS and TAGS[t]["label"].startswith("Season")]
     for p in posts:
         if season_slug(p):
             SEASONS_WITH_POSTS.add(season_slug(p))

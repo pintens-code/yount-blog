@@ -137,3 +137,10 @@ img{max-width:100%;height:auto;display:block}
 .bname b{font-size:13px;letter-spacing:1.5px;-webkit-text-stroke:2px var(--navy);margin-bottom:2px}
 .bname i{font-size:24px;letter-spacing:.5px;line-height:1}
 @media(max-width:600px){.bname b{font-size:11px}.bname i{font-size:17px}}
+.tbl{overflow-x:auto;margin:22px 0}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+.tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl tr:first-child th{background:var(--navy);color:#fff;font-weight:800}
+.tbl tr:nth-child(even) td{background:#FBF8F0}
+.tbl p{margin:0}
+.tbl th a{color:#fff;text-decoration:none}
