@@ -130,3 +130,5 @@ img{max-width:100%;height:auto;display:block}
 .banner .patch{height:62px;width:auto;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 @media(max-width:600px){.banner .patch{height:50px}}
 .mast[style] .bname{text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.banner .patch{filter:drop-shadow(0 0 1px rgba(255,197,47,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.foot .patch-foot{height:60px;width:auto;flex:none;filter:drop-shadow(0 0 1px rgba(255,197,47,.55))}
