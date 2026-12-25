@@ -2,8 +2,8 @@
  "name": "Get Up, Get Up, Get Outta Here Gone",
  "kicker": "The Yount League on WhatIfSports",
  "tagline": "Power rankings, prospects, All-Stars, trades and everything else worth arguing about in the Yount League.",
- "base": "/yount-blog",
- "cname": "",
+ "base": "",
+ "cname": "getupgetupgetouttaheregone.com",
  "categories": [
   {
    "id": "44d671cb-8082-431e-ba92-99349df673a7",
