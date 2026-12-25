@@ -122,3 +122,6 @@ img{max-width:100%;height:auto;display:block}
 .league{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C9D2DA}
 .banner .mark{width:42px;height:42px;font-size:18px;background:var(--gold);color:var(--navy);border:0;box-shadow:inset 0 0 0 3px var(--navy),0 0 0 2px var(--gold)}
 @media(max-width:600px){.league{display:none}.bname i{font-size:20px}}
+
+.mast[style] .league{display:none}
+.mast[style] .banner-in{min-height:84px}
