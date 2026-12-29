@@ -76,8 +76,9 @@ nodes = [
       "every side, which means it is one of the few places in America that physically cannot get any bigger. Julian Pena "
       "spent his whole childhood proving that rule did not apply to him."),
     P("His father drove a levee patrol truck for the county, which in Marysville is a little like being the town's "
-      "lifeguard, and his mother worked the line at a peach packing shed and still swears her son's changeup came from "
-      "learning to toss a ripe peach into a crate without bruising it. The sinker came from the top of the levee. Julian "
+      "lifeguard, and his mother ran operations for one of the biggest peach growers in Yuba County. She still swears her "
+      "son's changeup came from tagging along on orchard inspections and learning to toss a ripe peach into a crate "
+      "without bruising it. The sinker came from the top of the levee. Julian "
       "spent his summers throwing rocks at the Feather River, and the family story goes that he quit skipping them at age "
       "eleven because the ones that sank were more fun."),
     P("Every year Marysville throws the Bok Kai Parade, the oldest continually held parade in California, and the next day "
