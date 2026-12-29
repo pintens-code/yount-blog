@@ -72,7 +72,23 @@ nodes = [
     P("We have been writing about this guy since before he could legally rent a car in the game, so we went back through "
       "our own archive to tell the story the way we told it at the time."),
     H("The Kid From Marysville"),
-    P("Toronto took Pena first overall in the Season 44 draft. He got hurt in his first professional appearance after "
+    P("Marysville, California sits where the Feather River and the Yuba River meet, and the town is ringed by levees on "
+      "every side, which means it is one of the few places in America that physically cannot get any bigger. Julian Pena "
+      "spent his whole childhood proving that rule did not apply to him."),
+    P("His father drove a levee patrol truck for the county, which in Marysville is a little like being the town's "
+      "lifeguard, and his mother worked the line at a peach packing shed and still swears her son's changeup came from "
+      "learning to toss a ripe peach into a crate without bruising it. The sinker came from the top of the levee. Julian "
+      "spent his summers throwing rocks at the Feather River, and the family story goes that he quit skipping them at age "
+      "eleven because the ones that sank were more fun."),
+    P("Every year Marysville throws the Bok Kai Parade, the oldest continually held parade in California, and the next day "
+      "is Bomb Day, when firecrackers launch good luck rings into the air and the whole town dives for them like a fumble "
+      "in the end zone. Locals will tell you the water god Bok Eye has never once let it rain on that parade. Mrs. Pena "
+      "will tell you Julian caught a ring on Bomb Day when he was nine, and that is why her son has never had a start "
+      "washed out. We tried to check. We could not prove her wrong, and frankly we were afraid to keep asking."),
+    P("He pitched at Marysville High, where his junior year scouting report was one sentence long and written on the back "
+      "of a Peach Fest flyer by a regional scout who had driven up from Sacramento: Throws five pitches, all of them mean. "
+      "The scout kept the flyer. Toronto kept the kid."),
+    P("The Blue Jays took Pena first overall in the Season 44 draft. He got hurt in his first professional appearance after "
       "recording exactly one out, and our [[Season 45 Top 100|season-45-top-100-yount-prospects]] named him the No. 1 "
       "prospect in the league anyway, because the potential was, in our words then, sky high. He stayed No. 1 in "
       "[[Season 46|season-46-top-100-yount-prospects]] and again in [[Season 47|season-47-top-100-yount-prospects]], "
