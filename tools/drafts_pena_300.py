@@ -132,7 +132,7 @@ post = {
     "cats": ["7bbd3885-b4d3-4e88-80e6-54d0bc8d2cee", "44d671cb-8082-431e-ba92-99349df673a7"],
     "tags": ["d71b01a7-764d-4308-953d-75cc2e8c0867"],
     "date": "2026-12-29T00:00:00Z",
-    "cover": {"id": "/assets/media/pena-300-cover.jpg", "width": 1344, "height": 756},
+    "cover": {"id": "/assets/media/pena-300-graphic.jpg", "width": 1344, "height": 756},
     "draft": True,
     "nodes": nodes,
 }
