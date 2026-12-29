@@ -307,6 +307,9 @@ def build():
             post["cover"] = {"id": im.get("id"), "width": im.get("width"), "height": im.get("height")} if im.get("id") else {}
         posts.append(post)
     posts.sort(key=lambda p: p.get("date") or "", reverse=True)
+    # drafts render to /drafts/<slug>/ for review and stay out of every listing
+    drafts = [p for p in posts if p.get("draft")]
+    posts = [p for p in posts if not p.get("draft")]
     KNOWN_SLUGS.update(p["slug"] for p in posts)
     # posts with no season tag take the season of the nearest tagged post in time
     tagged = [p for p in posts if season_of(p)]
@@ -319,8 +322,8 @@ def build():
         if season_slug(p):
             SEASONS_WITH_POSTS.add(season_slug(p))
 
-    for p in posts:
-        pdir = OUT / "posts" / p["slug"]
+    for p in posts + drafts:
+        pdir = OUT / ("drafts" if p.get("draft") else "posts") / p["slug"]
         pdir.mkdir(parents=True)
         r = Renderer(pdir)
         nodes = list(p["nodes"])
@@ -349,9 +352,14 @@ def build():
              " &middot; ".join(filter(None, [esc(a.get("role", "")), esc(season_of(p)),
                                              ("%d min read" % mins) if mins else ""])),
              hero, body_html, esc(SITE["name"]))
-        (pdir / "index.html").write_text(page(p["title"] + " | " + SITE["name"], art,
-                                              p.get("excerpt", "")[:160], cat["id"] if cat else None,
-                                              img_url(cover.get("id"))))
+        if p.get("draft"):
+            art = '<div class="draftbar">Draft preview. Not published or listed anywhere on the site.</div>' + art
+        html = page(p["title"] + " | " + SITE["name"], art,
+                    p.get("excerpt", "")[:160], cat["id"] if cat else None,
+                    img_url(cover.get("id")))
+        if p.get("draft"):
+            html = html.replace("</title>", '</title><meta name="robots" content="noindex,nofollow">', 1)
+        (pdir / "index.html").write_text(html)
 
     # home: the current season only
     cur = SITE["current_season"]
