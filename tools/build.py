@@ -6,6 +6,7 @@ content/site.json, and writes a static site to docs/ for GitHub Pages.
 Run from the repository root:  python3 tools/build.py
 """
 from datetime import datetime
+import hashlib
 import html
 import json
 import os
@@ -162,7 +163,8 @@ class Renderer:
         (self.post_dir / name).write_text(doc)
         h = d.get("containerData", {}).get("height", {}).get("custom", "600")
         return ('<div class="embed"><iframe class="autoh" src="%s" title="Interactive table" '
-                'loading="lazy" scrolling="no" style="height:%spx"></iframe></div>') % (name, esc(str(h)))
+                'loading="lazy" scrolling="no" style="height:%spx"></iframe></div>') % (
+            name + "?v=" + hashlib.md5(doc.encode()).hexdigest()[:8], esc(str(h)))
 
 
 # ---------- page shell ----------
