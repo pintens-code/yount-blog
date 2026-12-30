@@ -190,7 +190,7 @@ post = {
     "tags": ["d71b01a7-764d-4308-953d-75cc2e8c0867"],
     "date": "2026-12-30T00:00:00Z",
     "cover": {"id": "/assets/media/extra-innings-s64-cover.jpg", "width": 1536, "height": 1024},
-    "draft": True,
+    "draft": False,
     "nodes": nodes,
 }
 json.dump(post, open("content/posts/season-64-extra-innings-runner-on-second.json", "w"), ensure_ascii=False)
