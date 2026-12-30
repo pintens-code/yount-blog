@@ -73,6 +73,42 @@ MIL,7,5-2,5,1,1,10,4,159,148
 SF,6,3-3,5,1,0,7,5,161,144"""
 teams = [r.split(",") for r in TEAMS.splitlines()]
 
+THIRD = """TOR,200,139,69.5,64,75.0,136,66.9
+MIN,178,118,66.3,42,81.0,136,61.8
+CH2,178,117,65.7,46,76.1,132,62.1
+MIL,218,141,64.7,74,66.2,144,63.9
+HOU,186,120,64.5,67,76.1,119,58.0
+KC,231,148,64.1,82,68.3,149,61.7
+LAA,231,147,63.6,67,74.6,164,59.1
+ATL,174,110,63.2,49,81.6,125,56.0
+NY1,147,92,62.6,41,65.9,106,61.3
+ARI,169,105,62.1,51,66.7,118,60.2
+COL,225,139,61.8,75,76.0,150,54.7
+TEX,206,127,61.7,72,77.8,134,53.0
+CH1,163,100,61.3,57,77.2,106,52.8
+SF,186,114,61.3,50,78.0,136,55.1
+CLE,203,123,60.6,55,61.8,148,60.1
+CIN,175,106,60.6,54,74.1,121,54.5
+FLA,153,92,60.1,60,71.7,93,52.7
+WAS,182,109,59.9,55,78.2,127,52.0
+MON,189,112,59.3,42,73.8,147,55.1
+BAL,178,105,59.0,49,73.5,129,53.5
+LA,188,111,59.0,39,84.6,149,52.3
+BOS,186,107,57.5,64,67.2,122,52.5
+SEA,190,109,57.4,47,70.2,143,53.1
+PHI,171,98,57.3,35,71.4,136,53.7
+PIT,173,98,56.6,47,61.7,126,54.8
+NY2,189,106,56.1,39,76.9,150,50.7
+SAC,221,121,54.8,65,75.4,156,46.2
+LOU,145,79,54.5,45,77.8,100,44.0
+SD,202,110,54.5,45,64.4,157,51.6
+TB,173,93,53.8,50,68.0,123,48.0
+STL,154,81,52.6,44,75.0,110,43.6
+DET,172,81,47.1,56,64.3,116,38.8"""
+third = [r.split(",") for r in THIRD.splitlines()]
+assert sum(int(r[1]) for r in third) == 5936 and sum(int(r[2]) for r in third) == 3558
+assert sum(int(r[4]) for r in third) == 1728 and sum(int(r[6]) for r in third) == 4208
+
 # checks against the league totals pulled from the box scores
 assert sum(int(t[1]) for t in teams) == 358            # 179 games x 2 teams
 assert sum(int(t[6]) for t in teams) == 498            # extra half-innings
@@ -176,6 +212,26 @@ nodes = [
       "%d innings. But the cost has moved, not vanished. Every extra-inning game still burns a reliever and a chunk of "
       "pitches, and with runners starting on second, a team needs its best short reliever ready for the 10th, not just "
       "the ninth." % round((old_ex - new_ex) * 162)),
+    H("A Reader Asks"),
+    P("After this post went up, tapotter of the Mets asked in the World Chat whether any of our data shows how often a "
+      "runner on third scores with less than two outs. It is a great question for this post, because that is exactly "
+      "where the runner on second is trying to get. WIS does not publish it, but every box score marks which bases are "
+      "occupied after each play, so we rebuilt the bases and outs for all 1,872 games played through 117 per team."),
+    T([["Runner reaches third with", "Times", "Scored", "Rate"],
+       ["No outs", "1,728", "1,256", "72.7%"],
+       ["One out", "4,208", "2,302", "54.7%"],
+       ["Less than two outs, total", "5,936", "3,558", "59.9%"]]),
+    P("So a runner on third with less than two outs scores about six times in ten, and nearly three times in four with "
+      "nobody out. That explains a lot about extra innings. The free runner starts on second, and one ground ball to the "
+      "right side moves him to third with one out, where he scores a little better than half the time. A bunt or a "
+      "productive out in the 10th trades an out for a better chance at that one run, which is usually all a team needs."),
+    P("The team spread is wider than you might expect. Toronto brings that runner home 69.5% of the time, and Detroit "
+      "only 47.1%."),
+    T([["Team", "Runner on third, less than 2 outs", "Scored", "Rate", "No outs", "One out"]] +
+      [[NAMES[r[0]], r[1], r[2], r[3] + "%", r[5] + "%", r[7] + "%"] for r in third]),
+    P("How we counted: a runner counts once, when he first reaches third with less than two outs, and then he either "
+      "scores, is put out or is stranded. Our rebuilt runs match the official line scores in 99.97% of half-innings, so "
+      "the bases-and-outs rebuild is tight. Thanks to tapotter for the question. Keep them coming."),
     P("We will update these numbers when the regular season ends."),
 ]
 
