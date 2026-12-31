@@ -4,7 +4,8 @@
     try {
       var d = f.contentDocument;
       if (!d || !d.body) return;
-      var h = Math.max(d.body.scrollHeight, d.documentElement.scrollHeight);
+      d.documentElement.style.height = "auto"; d.body.style.height = "auto";
+      var h = Math.ceil(d.body.getBoundingClientRect().height);
       if (h > 0) f.style.height = h + "px";
     } catch (e) { /* cross-origin embed: keep the saved height */ }
   }
