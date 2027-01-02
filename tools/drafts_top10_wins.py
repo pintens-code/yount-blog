@@ -5,7 +5,7 @@ SLUG = "the-ten-winningest-teams-in-yount-history"
 AUTHOR_WILLIE = "675fc381-a039-4aeb-8f5f-0d9b51a3cb58"
 CATS = ["7bbd3885-b4d3-4e88-80e6-54d0bc8d2cee", "44d671cb-8082-431e-ba92-99349df673a7"]  # Features & History, Record Book
 TAG_S64 = "d71b01a7-764d-4308-953d-75cc2e8c0867"
-DRAFT = True
+DRAFT = False
 
 
 def P(text, bold=None):
@@ -301,7 +301,7 @@ post = {
     "cats": CATS,
     "tags": [TAG_S64],
     "date": "2027-01-02T18:30:00Z",
-    "cover": {"id": "/assets/media/top10-wins-cover.jpg", "width": 1536, "height": 1024},
+    "cover": {"id": "/assets/media/top10-wins-cover.jpg", "width": 1344, "height": 756},
     "draft": DRAFT,
     "nodes": nodes,
 }
