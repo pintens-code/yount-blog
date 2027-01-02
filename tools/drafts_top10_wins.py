@@ -301,7 +301,7 @@ post = {
     "cats": CATS,
     "tags": [TAG_S64],
     "date": "2027-01-02T18:30:00Z",
-    "cover": {"id": "/assets/media/top10-wins-cover.jpg", "width": 1344, "height": 756},
+    "cover": {"id": "/assets/media/top10-wins-swept.jpg", "width": 1344, "height": 756},
     "draft": DRAFT,
     "nodes": nodes,
 }
